@@ -10,7 +10,7 @@
 
 ## 公開アプリ
 
-[付喪神の独り言を開く](https://tsukumogami-monologue.sunny-seed-0354.chatgpt.site)
+[付喪神の独り言を開く](https://masato-tsukumogami.pages.dev)
 
 ## 特徴
 
