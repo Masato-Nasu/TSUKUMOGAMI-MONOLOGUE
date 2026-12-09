@@ -21,7 +21,7 @@ test('blocked session storage does not retain legacy key or crash',()=>{
 test('worker only caches public static assets, excludes credentials and APIs',()=>{
  const code=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
  const context={URL,location:{origin:'https://test.example'},self:{addEventListener(){}}};
- const is=vm.runInNewContext(code+'\ncacheable',context),ok=vm.runInNewContext(code+'\nsafeResponse',context);
+ const {is,ok}=vm.runInNewContext(code+'\n({is:cacheable,ok:safeResponse})',context);
  for(const path of ['/','/manifest.webmanifest','/_next/static/a.js']){const r=new Request('https://test.example'+path);assert.equal(is(r,new URL(r.url)),true);}
  for(const path of ['/api/test','/secret','/?token=fixture','/shared-ai/client.mjs']){const r=new Request('https://test.example'+path);assert.equal(is(r,new URL(r.url)),false);}
  const r=new Request('https://test.example/',{headers:{Authorization:'Bearer fixture'}});assert.equal(is(r,new URL(r.url)),false);
